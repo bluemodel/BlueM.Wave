@@ -1,8 +1,9 @@
 # BlueM.Wave
 
-[![Run Tests](https://github.com/bluemodel/BlueM.Wave/actions/workflows/run-tests.yml/badge.svg)](https://github.com/bluemodel/BlueM.Wave/actions/workflows/run-tests.yml)
-[![DocFX Build and Publish](https://github.com/bluemodel/BlueM.Wave/actions/workflows/docfx-build-publish.yml/badge.svg)](https://github.com/bluemodel/BlueM.Wave/actions/workflows/docfx-build-publish.yml)
-[![Releases](https://github.com/bluemodel/BlueM.Wave/actions/workflows/release.yml/badge.svg)](https://github.com/bluemodel/BlueM.Wave/actions/workflows/release.yml)
+[![Tests](https://github.com/bluemodel/BlueM.Wave/actions/workflows/run-tests.yml/badge.svg)](https://github.com/bluemodel/BlueM.Wave/actions/workflows/run-tests.yml)
+[![Docs](https://github.com/bluemodel/BlueM.Wave/actions/workflows/docfx-build-publish.yml/badge.svg)](https://github.com/bluemodel/BlueM.Wave/actions/workflows/docfx-build-publish.yml)
+[![Releases](https://github.com/bluemodel/BlueM.Wave/actions/workflows/release-dispatch.yml/badge.svg)](https://github.com/bluemodel/BlueM.Wave/actions/workflows/release-dispatch.yml)
+[![Signing](https://github.com/OSSign/bluemodel--bluem.wave/actions/workflows/sign.yml/badge.svg)](https://github.com/OSSign/bluemodel--bluem.wave/actions/workflows/sign.yml)
 
 Wave is a tool for displaying, analyzing and importing and exporting time series.
 

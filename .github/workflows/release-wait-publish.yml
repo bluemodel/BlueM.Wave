@@ -2,7 +2,7 @@
 
 # You need to create the environment "Signatures" (or another name) in your repository
 # and set a waiting period to change the interval. If you do not set a waiting period, this workflow will run again directly after it has finished every time.
-name: OSSign Check and Publish
+name: Signing
 
 on:
   # You can also manually start this workflow with the ID printed out in the dispatch workflow

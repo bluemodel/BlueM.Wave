@@ -1,4 +1,4 @@
-name: DocFX Build and Publish
+name: Docs
 
 on:
   push:
