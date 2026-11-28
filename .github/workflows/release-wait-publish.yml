@@ -81,7 +81,7 @@ jobs:
               printf 'filenames<<%s\n' "$delimiter" >> "$GITHUB_OUTPUT"
               
               printf '%s' "$SIGNED_ARTIFACTS" |
-                jq -c '.[]' |
+                jq -c '.[] | select(.name | startswith("BlueM.Wave"))' |
                 while IFS= read -r artifact; do
                   name=$(jq -r '.name' <<< "$artifact")
                   url=$(jq -r '.browser_download_url' <<< "$artifact")
