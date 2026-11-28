@@ -14,3 +14,5 @@ Wave is a tool for displaying, analyzing and importing and exporting time series
 **Developer/API docs:** https://bluemodel.github.io/BlueM.Wave/index.html
 
 **Downloads:** https://github.com/bluemodel/BlueM.Wave/releases/latest
+
+Signed releases courtesy of [OSSign](https://github.com/OSSign/bluemodel--bluem.wave).
