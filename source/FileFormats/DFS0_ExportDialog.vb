@@ -44,7 +44,17 @@ Namespace Fileformats
             ' This call is required by the designer.
             InitializeComponent()
 
-            ' Add any initialization after the InitializeComponent() call.
+            'set background color for editable columns
+            Dim backColor As Color
+            Select Case Helpers.GetCurrentColorMode()
+                Case SystemColorMode.Dark
+                    backColor = Color.FromArgb(255, 81, 81, 22) 'dark yellow
+                Case Else
+                    backColor = Color.FromArgb(255, 255, 255, 192) 'light yellow
+            End Select
+            Dim cellStyle As New DataGridViewCellStyle With {.BackColor = backColor}
+            EUMItemColumn.DefaultCellStyle = cellStyle
+            EUMUnitColumn.DefaultCellStyle = cellStyle
 
             'initialize selectable items and units
             'TODO: this may also be doable with EUMWrapper.eumSetProductFilter() and EUMWrapper.eumGetItemTypeSeq() or similar
@@ -114,6 +124,26 @@ Namespace Fileformats
             eumUnit.eumUwatt
         }
 
+            'include imported EUM values that are not in the default selection lists
+            For Each ts As TimeSeries In tsList
+                Dim metadataValue As String = Nothing
+                Dim importedItem As eumItem
+                If ts.Metadata.TryGetValue("eumItem", metadataValue) AndAlso
+                   [Enum].TryParse(Of eumItem)(metadataValue, importedItem) AndAlso
+                   [Enum].IsDefined(GetType(eumItem), importedItem) AndAlso
+                   Not items.Contains(importedItem) Then
+                    items.Add(importedItem)
+                End If
+
+                Dim importedUnit As eumUnit
+                If ts.Metadata.TryGetValue("eumUnit", metadataValue) AndAlso
+                   [Enum].TryParse(Of eumUnit)(metadataValue, importedUnit) AndAlso
+                   [Enum].IsDefined(GetType(eumUnit), importedUnit) AndAlso
+                   Not units.Contains(importedUnit) Then
+                    units.Add(importedUnit)
+                End If
+            Next
+
             'fill data tables for combobox columns
             tableItems = New DataTable("eumItems")
             tableItems.Columns.Add("eumItem", GetType(Integer)) 'must not be of type eumItem because that causes display issues!
@@ -148,8 +178,14 @@ Namespace Fileformats
 
             'add timeseries to datagridview
             For Each ts As TimeSeries In tsList
-                'convert unit to eumUnit
+                'convert unit to eumUnit, preferring metadata from a previous DFS0 import
                 Dim unit As eumUnit = DFS0.UnitToEUMUnit(ts.Unit)
+                If ts.Metadata.ContainsKey("eumUnit") Then
+                    Dim importedUnit As eumUnit
+                    If [Enum].TryParse(Of eumUnit)(ts.Metadata("eumUnit"), importedUnit) AndAlso units.Contains(importedUnit) Then
+                        unit = importedUnit
+                    End If
+                End If
                 Dim item As eumItem = eumItem.eumIItemUndefined
                 'try to determine eumItem from metadata (only available if timeseries was read from DFS0)
                 If ts.Metadata.ContainsKey("eumItem") Then

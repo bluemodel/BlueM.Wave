@@ -1,6 +1,15 @@
 BlueM.Wave Release Notes
 ========================
 
+Version UNRELEASED
+-------------
+FIXED:
+* Reuse DFS0 metadata from a previous import when exporting to DFS0
+* Fixed dark mode colors in the DFS0 export dialog
+
+CHANGED:
+* Updated DHI.DFS to v25.0.3
+
 Version 3.1.1
 -------------
 NEW:
