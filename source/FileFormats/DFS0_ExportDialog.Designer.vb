@@ -1,4 +1,4 @@
-﻿Namespace Fileformats
+Namespace Fileformats
     <Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
     Partial Class DFS0_ExportDialog
         Inherits System.Windows.Forms.Form
@@ -23,8 +23,6 @@
         'Do not modify it using the code editor.
         <System.Diagnostics.DebuggerStepThrough()>
         Private Sub InitializeComponent()
-            Dim DataGridViewCellStyle1 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle2 As DataGridViewCellStyle = New DataGridViewCellStyle()
             Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(DFS0_ExportDialog))
             OK_Button = New Button()
             Cancel_Button = New Button()
@@ -93,8 +91,6 @@
             ' EUMItemColumn
             ' 
             EUMItemColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
-            DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(192))
-            EUMItemColumn.DefaultCellStyle = DataGridViewCellStyle1
             EUMItemColumn.HeaderText = "EUM Item"
             EUMItemColumn.Name = "EUMItemColumn"
             EUMItemColumn.Width = 65
@@ -102,8 +98,6 @@
             ' EUMUnitColumn
             ' 
             EUMUnitColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
-            DataGridViewCellStyle2.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(192))
-            EUMUnitColumn.DefaultCellStyle = DataGridViewCellStyle2
             EUMUnitColumn.HeaderText = "EUM Unit"
             EUMUnitColumn.Name = "EUMUnitColumn"
             EUMUnitColumn.Width = 63

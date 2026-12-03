@@ -44,7 +44,17 @@ Namespace Fileformats
             ' This call is required by the designer.
             InitializeComponent()
 
-            ' Add any initialization after the InitializeComponent() call.
+            'set background color for editable columns
+            Dim backColor As Color
+            Select Case Helpers.GetCurrentColorMode()
+                Case SystemColorMode.Dark
+                    backColor = Color.FromArgb(255, 81, 81, 22) 'dark yellow
+                Case Else
+                    backColor = Color.FromArgb(255, 255, 255, 192) 'light yellow
+            End Select
+            Dim cellStyle As New DataGridViewCellStyle With {.BackColor = backColor}
+            EUMItemColumn.DefaultCellStyle = cellStyle
+            EUMUnitColumn.DefaultCellStyle = cellStyle
 
             'initialize selectable items and units
             'TODO: this may also be doable with EUMWrapper.eumSetProductFilter() and EUMWrapper.eumGetItemTypeSeq() or similar
